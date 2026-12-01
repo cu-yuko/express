@@ -22,6 +22,23 @@ app.use(express.static(path.join(__dirname, 'public')));
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
 
+// ★★★ 以下が追加箇所 ★★★
+// 犬の画像を取得するAPI
+app.get('/api/dog', async function(req, res, next) {
+  try {
+    const response = await fetch(
+      'https://dog.ceo/api/breeds/image/random'
+    );
+
+    const data = await response.json();
+
+    res.json(data);
+  } catch (error) {
+    next(error);
+  }
+});
+// ★★★ 追加箇所ここまで ★★★
+
 // catch 404 and forward to error handler
 app.use(function(req, res, next) {
   next(createError(404));
