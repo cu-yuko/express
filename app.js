@@ -19,6 +19,23 @@ app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
+// Dog APIから犬の画像を取得する
+app.get('/api/dog', async (req, res) => {
+  try {
+    const response = await fetch(
+      'https://dog.ceo/api/breeds/image/random'
+    );
+
+    const data = await response.json();
+    res.json(data);
+
+  } catch (error) {
+    res.status(500).json({
+      message: '画像の取得に失敗しました'
+    });
+  }
+});
+
 app.use('/', indexRouter);
 app.use('/users', usersRouter);
 
