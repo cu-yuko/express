@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>Dog API</title>
+</head>
+<body>
+
+    <h1>犬の画像検索</h1>
+
+    <p>ボタンを押すとランダムな犬の画像が表示されます。</p>
+
+    <button onclick="getDog()">
+        犬の画像を取得
+    </button>
+
+    <p id="message">ボタンを押してください。</p>
+
+    <img id="dogImage" width="300">
+
+    <script>
+        async function getDog() {
+            try {
+                const response = await fetch('/api/dog');
+                const data = await response.json();
+
+                if (!response.ok) {
+                    throw new Error('画像の取得に失敗しました');
+                }
+
+                document.getElementById('dogImage').src = data.message;
+
+                document.getElementById('message').textContent =
+                    '新しい犬の画像を取得しました！';
+
+            } catch (error) {
+                document.getElementById('message').textContent =
+                    error.message;
+            }
+        }
+    </script>
+
+</body>
+</html>
