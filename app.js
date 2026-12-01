@@ -34,7 +34,9 @@ app.get('/api/dog', async function(req, res, next) {
 
     res.json(data);
   } catch (error) {
-    next(error);
+    res.status(500).json({
+    message:'画像の取得に失敗しました'
+    });
   }
 });
 // ★★★ 追加箇所ここまで ★★★
